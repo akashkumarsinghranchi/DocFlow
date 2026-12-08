@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* DocFlow sleek Google Docs pill toolbar & integrated page ruler */
+.docflow-editor .rdw-editor-toolbar {
+  background-color: #edf2fa;
+  border: none;
+  border-radius: 9999px;
+  padding: 5px 16px;
+  margin: 4px 16px 10px 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.dark .docflow-editor .rdw-editor-toolbar {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  color: #f1f5f9;
+}
+
+.dark .docflow-editor .rdw-option-wrapper,
+.dark .docflow-editor .rdw-dropdown-wrapper {
+  background-color: #334155;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+.dark .docflow-editor .rdw-option-wrapper:hover,
+.dark .docflow-editor .rdw-dropdown-wrapper:hover {
+  background-color: #475569;
+  box-shadow: none;
+}
+
+.dark .docflow-editor .rdw-option-active {
+  background-color: #4f46e5;
+  border-color: #6366f1;
+}
+
+/* Invert black toolbar icons in dark mode so they are crisp and visible */
+.dark .docflow-editor .rdw-option-wrapper img {
+  filter: invert(1) brightness(1.8);
+}
+
+.dark .docflow-editor .rdw-dropdown-selectedtext {
+  color: #f1f5f9;
+}
+
+.dark .docflow-editor .rdw-dropdown-carettoopen {
+  border-top-color: #e2e8f0;
+}
+
+.dark .docflow-editor .rdw-dropdown-carettoclose {
+  border-bottom-color: #e2e8f0;
+}
+
+.dark .docflow-editor .rdw-dropdown-optionwrapper {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+.dark .docflow-editor .rdw-dropdownoption-highlighted,
+.dark .docflow-editor .rdw-dropdownoption-active {
+  background-color: #334155;
+  color: #ffffff;
+}
+
+.dark .docflow-editor .rdw-link-modal,
+.dark .docflow-editor .rdw-embedded-modal,
+.dark .docflow-editor .rdw-image-modal,
+.dark .docflow-editor .rdw-colorpicker-modal,
+.dark .docflow-editor .rdw-emoji-modal {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.dark .docflow-editor .rdw-link-modal-input,
+.dark .docflow-editor .rdw-embedded-modal-link-input,
+.dark .docflow-editor .rdw-image-modal-url-input,
+.dark .docflow-editor .rdw-image-modal-size-input {
+  background-color: #0f172a;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+.dark .docflow-editor .rdw-link-modal-btn,
+.dark .docflow-editor .rdw-embedded-modal-btn,
+.dark .docflow-editor .rdw-image-modal-btn {
+  background-color: #4f46e5;
+  border-color: #4f46e5;
+  color: #ffffff;
+}
+
+.dark .docflow-editor .public-DraftEditorPlaceholder-root {
+  color: #64748b;
+}
+
+.docflow-editor .rdw-editor-main {
+  position: relative;
+  padding-top: 2.75rem;
+}
+
+.docflow-editor .rdw-editor-main::before {
+  content: '0         1         2         3         4         5         6         7         8';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 22px;
+  line-height: 22px;
+  padding: 0 24px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: #94a3b8;
+  border-bottom: 1px solid #e2e8f0;
+  background-image: repeating-linear-gradient(
+    to right,
+    #cbd5e1 0 1px,
+    transparent 1px 16px
+  );
+  background-size: 100% 6px;
+  background-repeat: no-repeat;
+  background-position: bottom left;
+  overflow: hidden;
+  white-space: pre;
+  pointer-events: none;
+  user-select: none;
+}
+
+.dark .docflow-editor .rdw-editor-main::before {
+  border-bottom-color: #334155;
+  color: #94a3b8;
+  background-image: repeating-linear-gradient(
+    to right,
+    #475569 0 1px,
+    transparent 1px 16px
+  );
+}
+
+@media print {
+  .docflow-editor .rdw-editor-main {
+    padding-top: 0;
+  }
+  .docflow-editor .rdw-editor-main::before {
+    display: none;
+  }
+}
