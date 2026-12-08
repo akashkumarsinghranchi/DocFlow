@@ -1,4 +1,10 @@
-import { onAuthStateChanged, signOut, signInWithPopup } from 'firebase/auth';
+import {
+  getRedirectResult,
+  onAuthStateChanged,
+  signInWithPopup,
+  signInWithRedirect,
+  signOut,
+} from 'firebase/auth';
 import { onSnapshot, query, where } from 'firebase/firestore';
 import { createContext, useEffect, useReducer, useState } from 'react';
 import {
@@ -29,6 +35,28 @@ const AuthState = ({ children }) => {
       }
       return;
     }
+
+    getRedirectResult(auth)
+      .then((result) => {
+        if (result?.user) {
+          localStore.logout();
+          dispatch({
+            type: 'LOGIN',
+            payload: {
+              name: result.user.displayName,
+              email: result.user.email,
+              photo: result.user.photoURL,
+              uid: result.user.uid,
+            },
+          });
+        }
+      })
+      .catch((error) => {
+        console.warn('Google redirect sign-in error:', error?.code, error?.message);
+        setAuthError(
+          error?.message || 'Unable to complete Google sign-in. Try again or continue as Guest.'
+        );
+      });
 
     const unsubAuth = onAuthStateChanged(auth, (user) => {
       if (user) {
@@ -114,16 +142,28 @@ const AuthState = ({ children }) => {
       });
     } catch (error) {
       console.warn('Google sign-in error:', error?.code, error?.message);
-      const fallbackCodes = [
-        'auth/internal-error',
-        'auth/popup-blocked',
-        'auth/unauthorized-domain',
-        'auth/operation-not-supported-in-this-environment',
-        'auth/network-request-failed',
-        'auth/invalid-api-key',
-      ];
-      if (fallbackCodes.includes(error?.code)) {
-        // Automatically sign in as Guest so blocked popups/cookies never block access
+      if (error?.code === 'auth/popup-blocked') {
+        try {
+          await signInWithRedirect(auth, provider);
+          return;
+        } catch (redirectError) {
+          console.warn('Redirect sign-in fallback failed:', redirectError?.code);
+          setAuthError(
+            'Sign-in popup was blocked by your browser. Allow popups for this site or continue as Guest.'
+          );
+          return;
+        }
+      }
+
+      if (error?.code === 'auth/unauthorized-domain') {
+        setAuthError(
+          `Google sign-in requires "${window.location.hostname}" in Firebase Authorized Domains. Add it in Firebase Console or click Continue as Guest.`
+        );
+      } else if (
+        error?.code === 'auth/operation-not-supported-in-this-environment' ||
+        error?.code === 'auth/invalid-api-key' ||
+        error?.code === 'auth/internal-error'
+      ) {
         loginAsGuest();
       } else if (
         error?.code === 'auth/popup-closed-by-user' ||
