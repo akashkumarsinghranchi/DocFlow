@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/DocFlow/static/css/main.fcd8f5d4.css",
+    "main.js": "/DocFlow/static/js/main.b1385b50.js",
+    "index.html": "/DocFlow/index.html",
+    "main.fcd8f5d4.css.map": "/DocFlow/static/css/main.fcd8f5d4.css.map",
+    "main.b1385b50.js.map": "/DocFlow/static/js/main.b1385b50.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.fcd8f5d4.css",
+    "static/js/main.b1385b50.js"
+  ]
+}

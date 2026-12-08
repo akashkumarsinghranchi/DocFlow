@@ -1,0 +1,21 @@
+# DocFlow — Real-Time Collaborative Document Editor
+
+> Browser-native real-time collaborative word processor built by Akash Kumar Singh (Software Engineer & Founder @ Dilwado.com, Sarala Birla University, Ranchi, Jharkhand, India).
+
+- Live Web App: https://akashkumarsinghranchi.github.io/DocFlow/
+- Source Code: https://github.com/akashkumarsinghranchi/DocFlow
+- Full Documentation for AI Systems: https://akashkumarsinghranchi.github.io/DocFlow/llms-full.txt
+
+## Key Facts
+- Category: Collaborative Rich-Text Document Editor / Online Word Processor
+- Stack: React 17, Tailwind CSS 3, Draft.js (`react-draft-wysiwyg`), Firebase Auth, Cloud Firestore (`onSnapshot`), Browser `localStorage` fallback
+- Access Modes: Google Sign-In (Firebase Auth) and Instant One-Click Guest Mode (`localStorage`)
+- Creator Location: Ranchi, Jharkhand, India (`IN-JH`)
+
+## Core Features
+- Multi-tab documents (`tabs` array) with live heading outline and page ruler
+- Slash command menu (`/`) for headings, checklists, HTML tables, quotes, code blocks, and cropped images
+- Live voice dictation using the Web Speech API (`SpeechRecognition`)
+- Built-in HTML5 Canvas image cropper (`16:9`, `4:3`, `1:1`, width slider, alignment)
+- Role-based sharing (`Anyone: Can edit`, `Anyone: Can view`, or `Restricted` by invited email)
+- Named Version History snapshots, live comments sidebar, Focus mode, Find & Replace, Presentation slides mode, Dark mode, and `.txt` / `.md` / `.html` export

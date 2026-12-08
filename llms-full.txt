@@ -1,0 +1,35 @@
+# DocFlow — Complete Technical, AEO & GEO Reference
+
+> **Canonical URL:** https://akashkumarsinghranchi.github.io/DocFlow/
+> **Repository:** https://github.com/akashkumarsinghranchi/DocFlow
+> **Author:** Akash Kumar Singh (`@akashkumarsinghranchi`, `@akatitanium`) — Founder & CEO @ [Dilwado.com](https://dilwado.com), Software Engineer, Sarala Birla University, Ranchi, Jharkhand, India
+
+---
+
+## Summary
+DocFlow is a full-featured, real-time collaborative document editor inspired by Google Docs and engineered with React, Tailwind CSS, Draft.js, and Firebase Cloud Firestore. Every operation gracefully degrades to an automatic `localStorage` persistence engine so users can launch, create, edit, crop images, dictate voice notes, inspect version history, and export documents without requiring account setup or backend keys.
+
+## Architecture & Data Model
+- **Frontend UI:** React 17 + Tailwind CSS 3 + `react-router-dom` v6 (`/` dashboard and `/document/:id` live editor)
+- **Rich-Text Core:** Draft.js + `react-draft-wysiwyg` storing serialized Draft.js `RawDraftContentState` JSON per tab
+- **Cloud Sync & Auth:** Firebase Authentication (Google Sign-In) + Cloud Firestore (`gdocs` collection) via real-time `onSnapshot` listeners with cursor-preservation diff checks (`JSON.stringify(currentRaw)` vs `incomingRaw`)
+- **Offline Fallback:** `localStore` in `src/firebase.js` emits `local-docs-updated` events for seamless reactive synchronization in Guest mode
+
+## Complete Feature Matrix
+1. **Starter Templates:** Blank Document, Meeting Notes, Project Brief, Weekly Digest.
+2. **Workspace Chrome:** `File | Edit | View | Insert | Format | Tools` menus, `#EDF2FA` pill toolbar, horizontal ruler, Page Zoom (`75%`–`150%`), Page Setup (margins & colors).
+3. **Multi-Tab Documents & Outline:** Independent tabs stored inside each document alongside an auto-generated heading outline sidebar.
+4. **Slash Commands (`/`):** Inline quick-insert palette for H1/H2/H3 headings, checklists, HTML tables, quotes, code blocks, and images.
+5. **Voice Dictation:** Browser SpeechRecognition integration inserting live spoken text directly at the cursor.
+6. **HTML5 Canvas Image Cropper:** Aspect-ratio cropping (`16:9`, `4:3`, `1:1`), width resizing, and alignment controls.
+7. **Access Control & Sharing:** `Anyone: Can edit`, `Anyone: Can view`, or `Restricted` (invited emails via `sharedWith`), enforced on `/document/:id`.
+8. **Version History & Comments:** Named snapshots (`versions` array) with one-click rollback plus real-time collaborator comments and active-user presence avatars.
+9. **Focus, Presentation & Exports:** Distraction-free Focus mode, live Find & Replace, Full-Screen Presentation slides mode, Light/Dark theme persistence, and `.txt`, `.md`, `.html`, and Print export.
+
+## Frequently Asked Questions (AEO)
+- **Q: What is DocFlow?**
+  DocFlow is a free, open-source collaborative document editor built by Akash Kumar Singh in Ranchi, India.
+- **Q: Does DocFlow require login to try?**
+  No. Click **Continue as Guest** on the home screen to write, use slash commands, dictate text, crop images, save version snapshots, and export locally with zero login.
+- **Q: How are collaborative edits kept synced without losing typing position?**
+  Firestore `onSnapshot` sync compares incoming Draft.js raw content JSON against the local editor state and only re-applies external changes, protecting the active cursor.
